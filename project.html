@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini eCommerce</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    .product { border: 1px solid #ccc; padding: 10px; margin: 10px; display: inline-block; }
+    .cart { margin-top: 30px; }
+    .cart-item { margin: 5px 0; }
+  </style>
+</head>
+<body>
+  <h1>Shop Now</h1>
+  <div id="products"></div>
+
+  <h2>Your Cart</h2>
+  <div id="cart"></div>
+  <button onclick="checkout()">Checkout</button>
+
+  <script>
+    const products = [
+      { id: 1, name: "Sneakers", price: 45 },
+      { id: 2, name: "Hoodie", price: 35 },
+      { id: 3, name: "Watch", price: 80 }
+    ];
+
+    let cart = [];
+
+    function renderProducts() {
+      const container = document.getElementById("products");
+      container.innerHTML = "";
+      products.forEach(p => {
+        container.innerHTML += `
+          <div class="product">
+            <h3>${p.name}</h3>
+            <p>$${p.price}</p>
+            <button onclick="addToCart(${p.id})">Add to Cart</button>
+          </div>`;
+      });
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      cart.push(product);
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart");
+      container.innerHTML = "";
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price;
+        container.innerHTML += `
+          <div class="cart-item">
+            ${item.name} - $${item.price}
+            <button onclick="removeFromCart(${index})">Remove</button>
+          </div>`;
+      });
+      container.innerHTML += `<p><strong>Total: $${total}</strong></p>`;
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function checkout() {
+      alert("Checked out! Thank you.");
+      cart = [];
+      renderCart();
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
